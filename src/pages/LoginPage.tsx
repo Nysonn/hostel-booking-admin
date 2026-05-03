@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import { ShieldCheck, Eye, EyeOff, Loader2 } from 'lucide-react'
 
 export default function LoginPage() {
-  const { signIn, isLoaded } = useSignIn()
+  const { signIn, isLoaded, setActive } = useSignIn()
   const navigate = useNavigate()
 
   const [email, setEmail] = useState('')
@@ -27,7 +27,7 @@ export default function LoginPage() {
       })
 
       if (result.status === 'complete') {
-        await signIn.reload()
+        await setActive!({ session: result.createdSessionId })
         navigate('/dashboard', { replace: true })
       } else {
         setError('Sign-in could not be completed. Please try again.')
